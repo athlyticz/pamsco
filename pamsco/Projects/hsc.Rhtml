@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Misericordia University: Henry Science Center | PAMSCO Commercial HVAC</title>
+<meta name="description" content="Stainless lab exhaust, 59,000 CFM lab air handler, and 4,500 prefabricated deck inserts at Misericordia University’s Henry Science Center by PAMSCO.">
+
+<style>
+  :root{
+    --brand:#0b2c3a;
+    --panel:#0e2940;
+    --panelText:#ecf2f8;
+    --accent:#c7bb42;
+    --max:1200px;
+    --radius:18px;
+    --shadow:0 12px 30px rgba(0,0,0,.30);
+    --navMax:1200px; /* for global nav */
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#f7f9fb;color:#1e293b;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+
+  /* ===== GLOBAL NAV (exact) ===== */
+  .pnav{
+    position:sticky;top:0;z-index:1000;
+    background:#0b1d2b;
+    border-bottom:1px solid rgba(255,255,255,.10);
+    box-shadow:0 8px 22px rgba(0,0,0,.18);
+  }
+  .pnav-wrap{max-width:var(--navMax);margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+  .pnav-brand img{height:44px;width:auto;filter:drop-shadow(0 6px 16px rgba(0,0,0,.35))}
+  .pnav-links{list-style:none;margin:0;padding:0;display:none;gap:22px;align-items:center}
+  .pnav-link{color:#e8f2ff;text-decoration:none;font-weight:800;padding:10px;border-radius:10px}
+  .pnav-link:hover{background:rgba(255,255,255,.10)}
+  .pnav-item{position:relative}
+  .pnav-dropbtn{display:inline-flex;align-items:center;gap:8px;background:transparent;border:none;color:#e8f2ff;font-weight:800;cursor:pointer;padding:10px;border-radius:10px}
+  .pnav-dropbtn:hover{background:rgba(255,255,255,.10)}
+  .pnav-dropbtn svg{width:18px;height:18px;fill:none;stroke:#e8f2ff;stroke-width:2;opacity:.9;transition:transform .2s ease}
+  .pnav-item:hover .pnav-dropbtn svg,.pnav-item.js-open .pnav-dropbtn svg{transform:rotate(180deg)}
+  .pnav-drop{
+    position:absolute;top:calc(100% + 8px);left:0;min-width:280px;background:#0e2940;color:#fff;
+    border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px;box-shadow:0 16px 38px rgba(0,0,0,.35);
+    opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s ease,transform .18s ease,visibility .18s ease
+  }
+  .pnav-item:hover .pnav-drop,.pnav-item.js-open .pnav-drop{opacity:1;visibility:visible;transform:translateY(0)}
+  .pnav-sublink{display:block;color:#eaf3ff;text-decoration:none;font-weight:700;padding:10px 12px;border-radius:10px}
+  .pnav-sublink:hover{background:rgba(255,255,255,.10)}
+  .pnav-burger{display:inline-flex;flex-direction:column;gap:5px;background:transparent;border:none;cursor:pointer}
+  .pnav-burger span{display:block;width:28px;height:2px;background:#ffffff;border-radius:2px;transition:transform .2s ease,opacity .2s ease}
+  .pnav-burger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .pnav-burger.active span:nth-child(2){opacity:0}
+  .pnav-burger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .pnav-scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(2px)}
+  .pnav-scrim[hidden]{display:none !important}
+  .pnav-panel{
+    position:fixed;top:0;bottom:0;right:-100vw;
+    width:min(88vw,360px);background:#0b1d2b;border-left:1px solid rgba(255,255,255,.12);
+    transition:right .28s ease;box-shadow:-24px 0 40px rgba(0,0,0,.35);visibility:hidden
+  }
+  .pnav-panel.open{right:0;visibility:visible}
+  .pnav-panel-inner{height:100%;display:flex;flex-direction:column;padding:16px;gap:16px}
+  .pnav-panel-brand img{height:42px;width:auto}
+  .pnav-menu{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+  .pnav-m-link{display:block;color:#eaf3ff;text-decoration:none;font-weight:800;padding:12px;border-radius:10px}
+  .pnav-m-link:hover{background:rgba(255,255,255,.10)}
+  .pnav-acc{border-top:1px solid rgba(255,255,255,.12);padding-top:8px;margin-top:2px}
+  .pnav-acc-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#eaf3ff;padding:12px;border-radius:10px;font-weight:800;cursor:pointer}
+  .pnav-acc-btn svg{width:18px;height:18px;fill:none;stroke:#eaf3ff;stroke-width:2;transition:transform .2s ease}
+  .pnav-acc-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .pnav-acc-body{list-style:none;margin:8px 0 0;padding:0;border-left:2px solid var(--accent);padding-left:10px}
+  .pnav-m-sublink{display:block;color:#eaf3ff;text-decoration:none;padding:10px;border-radius:8px;font-weight:700}
+  .pnav-m-sublink:hover{background:rgba(255,255,255,.10)}
+  .pnav .pnav-links{display:none !important}
+  @media (min-width:980px){
+    .pnav .pnav-links{display:flex !important}
+    .pnav .pnav-burger{display:none !important}
+  }
+  @media (max-width:979.98px){
+    .pnav-brand img{height:38px}
+  }
+  .pnav a:focus,.pnav button:focus{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;min-height:100vh;display:grid;place-items:center;color:#fff;
+    background:#000 center/cover no-repeat;
+    background-image:url('https://storage.googleapis.com/msgsndr/CWtGpll4aBGdvhJl0Gg7/media/68e4fda9e874ba3edd4f0fbf.jpeg');
+    isolation:isolate;
+  }
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.4) 60%,rgba(0,0,0,.55));z-index:0}
+  .hero-inner{width:100%;max-width:var(--max);padding:clamp(16px,4vw,32px);z-index:1}
+  .badge{display:inline-block;letter-spacing:.1em;font-weight:700;font-size:.8rem;text-transform:uppercase;color:#d1e9ff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:6px 10px;border-radius:999px;margin-bottom:10px;backdrop-filter:blur(6px)}
+  .hero-card{backdrop-filter:blur(8px);background:rgba(10,18,24,.68);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:clamp(18px,3vw,32px);box-shadow:var(--shadow);max-width:950px}
+  .title{margin:.1rem 0 .75rem;font-size:clamp(1.8rem,3.4vw,3rem);line-height:1.1;font-weight:800}
+  .subtitle{margin:0 0 1rem;font-weight:600;color:#eaf2f7}
+  .tasks{margin:.5rem 0 1rem;padding-left:1.2rem}
+  .tasks li{margin:.2rem 0}
+  .location{display:inline-flex;gap:.5rem;align-items:center;color:#e2e8f0;font-weight:700;font-size:.95rem}
+  .pin{width:.8rem;height:.8rem;background:#ef4444;border-radius:50%;display:inline-block;box-shadow:0 0 0 3px rgba(239,68,68,.25)}
+
+  /* ===== DETAILS ===== */
+  section{padding:clamp(32px,5vw,60px) 16px}
+  .wrap{max-width:var(--max);margin-inline:auto}
+  .grid{display:grid;gap:22px;grid-template-columns:1fr}
+  @media (min-width:980px){.grid{grid-template-columns:1.15fr .85fr;align-items:start}}
+
+  .mosaic{display:grid;gap:14px;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(160px,1fr)}
+  .mosaic figure{margin:0;position:relative;overflow:hidden;border-radius:14px;background:#000}
+  .mosaic img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);transition:transform .5s ease}
+  .mosaic figure:hover img{transform:scale(1.06)}
+  .cap{position:absolute;inset:auto 10px 10px 10px;background:rgba(0,0,0,.45);color:#fff;padding:6px 9px;border-radius:10px;font-size:.8rem}
+
+  .panel{background:linear-gradient(180deg,rgba(14,41,64,.94),rgba(14,41,64,.96));color:var(--panelText);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+  .panel h3{margin:0;padding:18px 22px;border-bottom:1px solid rgba(255,255,255,.08);font-size:1.1rem;text-transform:uppercase;letter-spacing:.08em;color:#d8e7f7}
+  .specs{padding:6px 0}
+  .row{display:grid;gap:4px;padding:16px 22px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .row:last-child{border-bottom:none}
+  .k{font-weight:700;color:#eaf2ff}
+  .v{color:#cfe0f1}
+
+  /* fade-in */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease}
+  .reveal.show{opacity:1;transform:none}
+
+  /* ===== FOOTER ===== */
+  footer{position:relative;background:#0b1d2b;color:#e9f1f8}
+  .wave{display:block;width:100%;height:auto;background:transparent}
+  .foot-wrap{max-width:var(--max);margin:0 auto;padding:14px 16px 34px}
+  .foot-grid{display:grid;gap:28px;grid-template-columns:1fr}
+  @media (min-width:860px){.foot-grid{grid-template-columns:1.2fr .9fr 1.1fr;align-items:start}}
+
+  .brand-block{display:grid;gap:14px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand img{height:58px;width:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}
+  .tag{color:#cfe0f1;font-size:.95rem}
+  .badges img{height:46px;width:auto;opacity:.95}
+
+  .nav h4,.contact h4{margin:0 0 10px;font-size:1rem;letter-spacing:.04em;text-transform:uppercase;color:#e7f3ff}
+  .nav ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .nav a{color:#d5e7f7;text-decoration:none}
+  .nav a:hover{text-decoration:underline}
+
+  .contact .row{display:flex;align-items:center;gap:10px;border:none;padding:0;margin:8px 0;color:#d5e7f7}
+  .contact svg{width:18px;height:18px;flex:0 0 18px;opacity:.9}
+  .contact a{color:#d5e7f7;text-decoration:none}
+  .contact a:hover{text-decoration:underline}
+
+  .copyright{border-top:1px solid rgba(255,255,255,.08);margin-top:22px;padding-top:16px;color:#c5d7e6;font-size:.9rem;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+  .legal a{color:#c5d7e6;text-decoration:none}
+  .legal a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV (exact) ===== -->
+<nav class="pnav" role="navigation" aria-label="Primary">
+  <div class="pnav-wrap">
+    <a class="pnav-brand" href="https://pamscohvac.com" aria-label="PAMSCO Home">
+      <img src="https://assets.cdn.filesafe.space/CWtGpll4aBGdvhJl0Gg7/media/67cc5b776adc020917168537.png" alt="PAMSCO" />
+    </a>
+
+    <ul class="pnav-links">
+      <li><a class="pnav-link" href="https://pamscohvac.com">Home</a></li>
+      <li class="pnav-item">
+        <button class="pnav-dropbtn" type="button" aria-haspopup="true" aria-expanded="false">
+          Projects
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <ul class="pnav-drop" role="menu">
+          <li role="none"><a role="menuitem" class="pnav-sublink" href="https://pamscohvac.com/projects/dickson-city-cancer-center">Dickson City Cancer Center</a></li>
+          <li role="none"><a role="menuitem" class="pnav-sublink" href="https://pamscohvac.com/projects/henry-science-center">Henry Science Center</a></li>
+          <li role="none"><a role="menuitem" class="pnav-sublink" href="https://pamscohvac.com/projects">All Projects</a></li>
+        </ul>
+      </li>
+      <li><a class="pnav-link" href="https://pamscohvac.com/capabilities">Capabilities</a></li>
+    </ul>
+
+    <button id="pnav-burger" class="pnav-burger" aria-label="Open menu" aria-controls="pnav-panel" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div id="pnav-scrim" class="pnav-scrim" hidden></div>
+  <aside id="pnav-panel" class="pnav-panel" aria-hidden="true">
+    <div class="pnav-panel-inner">
+      <a class="pnav-panel-brand" href="https://pamscohvac.com">
+        <img src="https://assets.cdn.filesafe.space/CWtGpll4aBGdvhJl0Gg7/media/67cc5b776adc020917168537.png" alt="PAMSCO" />
+      </a>
+      <ul class="pnav-menu">
+        <li><a class="pnav-m-link" href="https://pamscohvac.com">Home</a></li>
+        <li class="pnav-acc">
+          <button class="pnav-acc-btn" type="button" aria-expanded="false" aria-controls="pnav-sub">Projects
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <ul id="pnav-sub" class="pnav-acc-body" hidden>
+            <li><a class="pnav-m-sublink" href="https://pamscohvac.com/projects/dickson-city-cancer-center">Dickson City Cancer Center</a></li>
+            <li><a class="pnav-m-sublink" href="https://pamscohvac.com/projects/henry-science-center">Henry Science Center</a></li>
+            <li><a class="pnav-m-sublink" href="https://pamscohvac.com/projects">All Projects</a></li>
+          </ul>
+        </li>
+        <li><a class="pnav-m-link" href="https://pamscohvac.com/capabilities">Capabilities</a></li>
+      </ul>
+    </div>
+  </aside>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="hero-inner reveal">
+    <span class="badge">PAMSCO Project — Higher Education / Labs</span>
+    <div class="hero-card">
+      <h1 class="title">Misericordia University — Henry Science Center</h1>
+      <p class="subtitle">PAMSCO delivered high-performance HVAC and mechanical systems for a modern, research-ready facility, including:</p>
+      <ul class="tasks">
+        <li><strong>Central welded stainless steel</strong> lab exhaust system</li>
+        <li><strong>59,000 CFM</strong> lab space air handler</li>
+        <li><strong>4,500+ deck inserts</strong> with prefabricated hangers</li>
+      </ul>
+      <div class="location"><span class="pin"></span>Dallas, Pennsylvania</div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== DETAILS ===== -->
+<section>
+  <div class="wrap grid">
+    <!-- images -->
+    <div class="mosaic reveal" aria-label="Project photo gallery">
+      <figure>
+        <img loading="lazy" src="https://storage.googleapis.com/msgsndr/CWtGpll4aBGdvhJl0Gg7/media/68e4fda9ae13a4e649becf80.jpeg" alt="Henry Science Center atrium">
+        <figcaption class="cap">Atrium</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="https://storage.googleapis.com/msgsndr/CWtGpll4aBGdvhJl0Gg7/media/68e4fda9e874ba395e4f0fbb.png" alt="BIM coordination for lab systems">
+        <figcaption class="cap">BIM Coordination</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="https://storage.googleapis.com/msgsndr/CWtGpll4aBGdvhJl0Gg7/media/68e4fda9381b7019ece6a4ef.jpeg" alt="SS90 crane lifting equipment">
+        <figcaption class="cap">Crane</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="https://storage.googleapis.com/msgsndr/CWtGpll4aBGdvhJl0Gg7/media/68e4fda9e874ba1b234f0fba.jpeg" alt="Stainless steel spool piece for lab exhaust">
+        <figcaption class="cap">Stainless Steel Spool</figcaption>
+      </figure>
+    </div>
+
+    <!-- PROJECT DETAILS (matches your other page) -->
+    <aside class="panel reveal" aria-label="Project details">
+      <h3>PROJECT DETAILS</h3>
+      <div class="specs">
+        <div class="row"><div class="k">Owner</div><div class="v">Misericordia University</div></div>
+        <div class="row"><div class="k">Engineer</div><div class="v">Design Engineers-Cedar Rapids, IA</div></div>
+        <div class="row"><div class="k">Architect</div><div class="v">SLAM Collaborative- Glastonbury, CT</div></div>
+        <div class="row"><div class="k">Size</div><div class="v">85,900 sqft</div></div>
+        <div class="row"><div class="k">Value</div><div class="v">$24,500,000 overall</div></div>
+        <div class="row"><div class="k">Completion</div><div class="v">2021</div></div>
+        <div class="row"><div class="k">Market Sector</div><div class="v">Higher Education • Laboratory</div></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer aria-labelledby="site-footer">
+  <!-- wave top -->
+  <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#0b1d2b" d="M0,64 C180,110 360,110 540,78 C720,46 900,-8 1080,10 C1260,28 1440,80 1440,80 L1440,120 L0,120 Z"></path>
+  </svg>
+
+  <div class="foot-wrap">
+    <h2 id="site-footer" class="sr-only" style="position:absolute;left:-9999px;">PAMSCO Footer</h2>
+
+    <div class="foot-grid">
+      <!-- Brand -->
+      <div class="brand-block">
+        <div class="brand">
+          <img src="https://assets.cdn.filesafe.space/CWtGpll4aBGdvhJl0Gg7/media/67cc5b776adc020917168537.png" alt="PAMSCO logo">
+        </div>
+        <p class="tag">Commercial HVAC & Mechanical Construction • Pennsylvania & surrounding regions</p>
+        <div class="badges">
+          <img src="https://assets.cdn.filesafe.space/CWtGpll4aBGdvhJl0Gg7/media/67cbcad76adc02284915a44b.png" alt="ABC Member">
+        </div>
+      </div>
+
+      <!-- Quick Nav -->
+      <nav class="nav" aria-label="Footer navigation">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/projects">Projects</a></li>
+          <li><a href="/capabilities">Capabilities</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Contact -->
+      <div class="contact" aria-label="Contact information">
+        <h4>Contact Us</h4>
+        <div class="row">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.11.37 2.31.57 3.58.57a1 1 0 011 1v3.5a1 1 0 01-1 1C11.3 22 2 12.7 2 2.99a1 1 0 011-1H6.5a1 1 0 011 1c0 1.27.2 2.47.57 3.58a1 1 0 01-.25 1.01l-2.2 2.21z"/></svg>
+          <a href="tel:+15707144455">(570) 714-4455</a>
+        </div>
+        <div class="row">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 6a2 2 0 012-2h16a2 2 0 012 2v.35l-10 6.25L2 6.35V6zm20 2.24v9.76a2 2 0 01-2 2H4a2 2 0 01-2-2V8.24l9.4 5.88a2 2 0 002.2 0L22 8.24z"/></svg>
+          <a href="mailto:office@pamscohvac.com">office@pamscohvac.com</a>
+        </div>
+        <div class="row">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 119.5 9 2.5 2.5 0 0112 11.5z"/></svg>
+          <span>100 Keith St, Wilkes-Barre, PA 18706</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="copyright">
+      <span>© <span id="yr"></span> PAMSCO. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ===== NAV behavior (exact) =====
+  (function(){
+    const burger = document.getElementById('pnav-burger');
+    const panel  = document.getElementById('pnav-panel');
+    const scrim  = document.getElementById('pnav-scrim');
+    const dropBtn = document.querySelector('.pnav-dropbtn');
+    const ddParent = document.querySelector('.pnav-item');
+    const accBtn = document.querySelector('.pnav-acc-btn');
+    const accBody = document.getElementById('pnav-sub');
+
+    function openPanel(){
+      panel.classList.add('open'); panel.setAttribute('aria-hidden','false');
+      burger.classList.add('active'); burger.setAttribute('aria-expanded','true');
+      scrim.hidden=false; document.body.style.overflow='hidden';
+      panel.querySelector('a,button')?.focus();
+    }
+    function closePanel(){
+      panel.classList.remove('open'); panel.setAttribute('aria-hidden','true');
+      burger.classList.remove('active'); burger.setAttribute('aria-expanded','false');
+      scrim.hidden=true; document.body.style.overflow='';
+    }
+    burger.addEventListener('click', ()=> panel.classList.contains('open') ? closePanel() : openPanel());
+    scrim.addEventListener('click', closePanel);
+    window.addEventListener('keydown', e=>{ if(e.key==='Escape') closePanel(); });
+    window.addEventListener('resize', ()=>{ if(window.innerWidth>=980) closePanel(); });
+
+    accBtn.addEventListener('click', ()=>{
+      const open = accBtn.getAttribute('aria-expanded') === 'true';
+      accBtn.setAttribute('aria-expanded', String(!open));
+      accBody.hidden = open;
+    });
+
+    dropBtn.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      const expanded = dropBtn.getAttribute('aria-expanded') === 'true';
+      dropBtn.setAttribute('aria-expanded', String(!expanded));
+      ddParent.classList.toggle('js-open', !expanded);
+    });
+    document.addEventListener('click', ()=>{
+      dropBtn.setAttribute('aria-expanded','false');
+      ddParent.classList.remove('js-open');
+    });
+  })();
+
+  // fade-in on scroll
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); obs.unobserve(e.target);}});
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+  // dynamic year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
